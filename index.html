@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Murodbek Developer - Dasturchi Portfolio</title>
+    <meta name="description" content="Murodbek Developer - Dasturchi va IT mutaxassisi. Koson tumani, Qashqadaryo viloyati, O'zbekiston. YouTube va Telegram orqali texnik kontent.">
+    <meta name="keywords" content="Murodbek, Developer, Dasturchi, Web Development, React, Node.js, Uzbekistan, Qashqadaryo">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Murodbek Developer - Dasturchi Portfolio">
+    <meta property="og:description" content="IT mutaxassisi va Dasturchi. YouTube va Telegram orqali texnik kontent ulashaman.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="Murodbek Developer - Dasturchi Portfolio">
+    <meta name="twitter:description" content="IT mutaxassisi va Dasturchi. YouTube va Telegram orqali texnik kontent ulashaman.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght:400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================
+           CSS VARIABLES - CUSTOMIZE HERE
+           ===================================================== */
+        :root {
+            /* Colors */
+            --bg-deep: #0a0e1a;
+            --bg-navy: #0f1419;
+            --neon-cyan: #4EE0FF;
+            --neon-purple: #9B7BFF;
+            --neon-green: #00FF6A;
+            --text-primary: #e0e6ed;
+            --text-secondary: #9ca3af;
+            
+            /* Matrix Effect */
+            --matrix-color: rgba(78, 224, 255, 0.85);
+            --matrix-speed: 20s;
+            --matrix-density: 15;
+            --matrix-font-size: 14px;
+            
+            /* Fonts */
+            --font-heading: 'Orbitron', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+            
+            /* Glass Effect */
+            --glass-bg: rgba(15, 20, 25, 0.6);
+            --glass-border: rgba(78, 224, 255, 0.3);
+        }
+
+        /* =====================================================
+           RESET & BASE
+           ===================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* =====================================================
+           MATRIX BACKGROUND EFFECT (CSS-ONLY)
+           ===================================================== */
+        body::before {
+            content: '1234567890abcdefghijklmnopqrstuvwxyz;:,.<>/|[]{}()@#$%^&* 1234567890abcdefghijklmnopqrstuvwxyz;:,.<>/|[]{}()@#$%^&* 1234567890abcdefghijklmnopqrstuvwxyz;:,.<>/|[]{}()@#$%^&* 1234567890abcdefghijklmnopqrstuvwxyz;:,.<>/|[]{}()@#$%^&*';
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            font-family: var(--font-mono);
+            font-size: var(--matrix-font-size);
+            color: var(--matrix-color);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+            word-wrap: break-word;
+            overflow: hidden;
+            animation: matrixFall var(--matrix-speed) linear infinite;
+            line-height: 1.4;
+            letter-spacing: 8px;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        @keyframes matrixFall {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(50%);
+            }
+        }
+
+        /* Additional matrix streams */
+        body::after {
+            content: 'MURODBEK>>DEVELOPER>>CODING>>UZBEKISTAN>>MATRIX>>HACKER>>CODE>>01010101>>TERMINAL>>CYBER>>MURODBEK>>DEVELOPER>>CODING>>UZBEKISTAN>>MATRIX>>HACKER>>CODE>>01010101>>TERMINAL>>CYBER>>MURODBEK>>DEVELOPER>>CODING>>UZBEKISTAN>>MATRIX>>HACKER>>CODE>>01010101>>TERMINAL>>CYBER>>MURODBEK>>DEVELOPER>>CODING>>UZBEKISTAN>>MATRIX>>HACKER>>CODE>>01010101>>TERMINAL>>CYBER';
+            position: fixed;
+            top: -50%;
+            right: 0;
+            width: 50%;
+            height: 150%;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--neon-green);
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+            word-wrap: break-word;
+            animation: matrixFallSlow 30s linear infinite;
+            line-height: 2;
+            letter-spacing: 4px;
+        }
+
+        @keyframes matrixFallSlow {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(33%);
+            }
+        }
+
+        /* Reduced motion fallback */
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            body::after {
+                animation: none;
+                opacity: 0.05;
+            }
+            
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* =====================================================
+           NAVIGATION
+           ===================================================== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--neon-cyan);
+            outline: none;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            width: 100%;
+        }
+
+        /* =====================================================
+           GLASS PANELS
+           ===================================================== */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================
+           HERO SECTION
+           ===================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                text-shadow: 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+            }
+            50% {
+                text-shadow: 0 0 30px var(--neon-cyan), 0 0 50px var(--neon-cyan);
+            }
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--neon-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* =====================================================
+           BUTTONS
+           ===================================================== */
+        .btn {
+            padding: 0.8rem 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before,
+        .btn:focus::before {
+            left: 0;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            color: var(--bg-deep);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-secondary {
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+        }
+
+        .btn-secondary::before {
+            background: var(--neon-purple);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+        /* =====================================================
+           SECTIONS
+           ===================================================== */
+        section {
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 3rem;
+            text-align: center;
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* =====================================================
+           ABOUT SECTION
+           ===================================================== */
+        .about-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            color: var(--neon-green);
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-badge {
+            background: rgba(78, 224, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            text-align: center;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background: rgba(78, 224, 255, 0.2);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transform: translateY(-3px);
+        }
+
+        /* =====================================================
+           PROJECTS SECTION
+           ===================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover,
+        .project-card:focus-within {
+            transform: translateY(-8px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(78, 224, 255, 0.3);
+        }
+
+        .project-card h3 {
+            font-family: var(--font-heading);
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(155, 123, 255, 0.2);
+            color: var(--neon-purple);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover,
+        .project-links a:focus {
+            color: var(--neon-cyan);
+            text-decoration: underline;
+            outline: none;
+        }
+
+        /* =====================================================
+           TERMINAL SECTION
+           ===================================================== */
+        .terminal {
+            background: #000;
+            border: 2px solid var(--neon-green);
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            color: var(--neon-green);
+            margin: 2rem 0;
+            box-shadow: 0 0 30px rgba(0, 255, 106, 0.3);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--neon-green);
+        }
+
+        .terminal-line {
+            margin-bottom: 0.5rem;
+        }
+
+        .terminal-line::before {
+            content: '> ';
+            color: var(--neon-cyan);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--neon-green);
+            animation: blink 1s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* =====================================================
+           CONTACT SECTION
+           ===================================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+        }
+
+        input,
+        textarea {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            padding: 0.8rem;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(78, 224, 255, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover,
+        .social-link:focus {
+            border-color: var(--neon-cyan);
+            background: rgba(78, 224, 255, 0.1);
+            transform: translateX(5px);
+            outline: none;
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--neon-cyan);
+        }
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+        footer {
+            background: var(--bg-navy);
+            border-top: 1px solid var(--glass-border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 768px) {
+            :root {
+                --matrix-density: 8;
+                --matrix-font-size: 12px;
+            }
+
+            body::before,
+            body::after {
+                opacity: 0.08;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Murodbek Developer</a>
+            <ul class="nav-links">
+                <li><a href="#home" aria-label="Bosh sahifa">Home</a></li>
+                <li><a href="#about" aria-label="Men haqimda">About</a></li>
+                <li><a href="#projects" aria-label="Loyihalar">Projects</a></li>
+                <li><a href="#contact" aria-label="Bog'lanish">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content glass-panel">
+            <h1>Salom — Men Murodbek, Dasturchi</h1>
+            <h2>Full-Stack Developer | Content Creator</h2>
+            <p>Men Axborot texnologiyalari bilan shug'ullanaman. Matematika va Ingliz tili asosida DTM testlariga tayyorlanmoqdaman. YouTube va Telegram orqali texnik kontent ulashaman.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">Portfolio</a>
+                <a href="#contact" class="btn btn-secondary">Kontakt</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Men Haqimda</h2>
+            <div class="glass-panel about-content">
+                <div class="info-item">
+                    <span class="info-label">Ism:</span>
+                    <span>Murodbek Developer</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Rol:</span>
+                    <span>Dasturchi (Developer)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Joylashuv:</span>
+                    <span>Koson tumani, Qashqadaryo viloyati, O'zbekiston</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Bio:</span>
+                    <span>Men Axborot texnologiyalari bilan shug'ullanaman. Matematika va Ingliz tili asosida DTM testlariga tayyorlanmoqdaman. YouTube va Telegram orqali texnik kontent ulashaman.</span>
+                </div>
+
+                <h3 style="color: var(--neon-purple); margin-top: 2rem; margin-bottom: 1rem; font-family: var(--font-heading);">Ko'nikmalar</h3>
+                <div class="skills-grid">
+                    <div class="skill-badge">HTML</div>
+                    <div class="skill-badge">CSS</div>
+                    <div class="skill-badge">Tailwind</div>
+                    <div class="skill-badge">JavaScript</div>
+                    <div class="skill-badge">React</div>
+                    <div class="skill-badge">Node.js</div>
+                    <div class="skill-badge">Three.js</div>
+                    <div class="skill-badge">Design</div>
+                    <div class="skill-badge">AI Integration</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Loyihalar</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p>Matrix uslubida yaratilgan shaxsiy portfolio veb-sayti. Zamonaviy dizayn va CSS animatsiyalari bilan.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">Matrix Design</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" aria-label="GitHub repository">GitHub →</a>
+                        <a href="#" aria-label="Live demo">Live →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>AI Chat Application</h3>
+                    <p>Sun'iy intellekt asosida ishlangan chat ilova. Real-time xabar almashish va AI integratsiyasi.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">AI</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" aria-label="GitHub repository">GitHub →</a>
+                        <a href="#" aria-label="Live demo">Live →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>3D Visualization Tool</h3>
+                    <p>Three.js yordamida yaratilgan 3D vizualizatsiya vositasi. Interaktiv 3D modellar va animatsiyalar.</p>
+                    <div class="project-tags">
+                        <span class="tag">Three.js</span>
+                        <span class="tag">WebGL</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" aria-label="GitHub repository">GitHub →</a>
+                        <a href="#" aria-label="Live demo">Live →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal Demo -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-btn"></div>
+                    <div class="terminal-btn"></div>
+                    <div class="terminal-btn"></div>
+                </div>
+                <div class="terminal-line">git clone https://github.com/murodbek/awesome-project.git</div>
+                <div class="terminal-line">cd awesome-project</div>
+                <div class="terminal-line">npm install</div>
+                <div class="terminal-line">npm run dev</div>
+                <div class="terminal-line">Server running on localhost:3000<span class="cursor"></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Bog'lanish</h2>
+            <div class="contact-container">
+                <div class="glass-panel">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Ism</label>
+                            <input type="text" id="name" name="name" required aria-label="Ismingiz">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required aria-label="Email manzilingiz">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Xabar</label>
+                            <textarea id="message" name="message" required aria-label="Xabaringiz"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Yuborish</button>
+                    </form>
+                </div>
+
+                <div class="glass-panel">
+                    <h3 style="color: var(--neon-purple); margin-bottom: 1.5rem; font-family: var(--font-heading);">Ijtimoiy Tarmoqlar</h3>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/@FreeGamerStudioUz/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube kanali">
+                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>YouTube: Free Gamer Studio</span>
+                        </a>
+
+                        <a href="https://t.me/freelancer_murodbek_tuychiyev" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Telegram kanali">
+                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.121.099.155.232.171.326.016.095.036.311.02.479z"/>
+                            </svg>
+                            <span>Telegram: @freelancer_murodbek_tuychiyev</span>
+                        </a>
+
+                        <a href="https://github.com/Murodbektuychiyev" class="social-link" aria-label="GitHub profili">
+                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+
+                        <a href="#" class="social-link" aria-label="LinkedIn profili">
+                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Murodbek Developer — Koson, Qashqadaryo, O'zbekiston</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Built with passion and code ⚡</p>
+    </footer>
+</body>
+</html>
